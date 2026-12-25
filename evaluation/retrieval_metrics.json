@@ -1,0 +1,92 @@
+{
+  "words": {
+    "answerable": 24,
+    "unsupported": 12,
+    "top1": 23,
+    "top3": 24,
+    "correct_after_threshold": 20,
+    "abstentions_on_unsupported": 10,
+    "failures": [
+      {
+        "question": "How many plots are allowed for each household?",
+        "target_page": 1,
+        "returned": null
+      },
+      {
+        "question": "When does the tool shed close?",
+        "target_page": 3,
+        "returned": "Tool shed"
+      },
+      {
+        "question": "Which room can accommodate two dozen people?",
+        "target_page": 4,
+        "returned": null
+      },
+      {
+        "question": "When is the next harvest celebration held?",
+        "target_page": 4,
+        "returned": null
+      },
+      {
+        "question": "Who designed the greenhouse?",
+        "target_page": null,
+        "returned": "The rainwater tank holds 800 litres and supplies the greenhouse."
+      },
+      {
+        "question": "Can kitchen reservations be cancelled?",
+        "target_page": null,
+        "returned": "The community kitchen seats up to 24 people."
+      }
+    ]
+  },
+  "hybrid": {
+    "answerable": 24,
+    "unsupported": 12,
+    "top1": 23,
+    "top3": 24,
+    "correct_after_threshold": 20,
+    "abstentions_on_unsupported": 8,
+    "failures": [
+      {
+        "question": "How many plots are allowed for each household?",
+        "target_page": 1,
+        "returned": null
+      },
+      {
+        "question": "When does the tool shed close?",
+        "target_page": 3,
+        "returned": "Tool shed"
+      },
+      {
+        "question": "Which room can accommodate two dozen people?",
+        "target_page": 4,
+        "returned": null
+      },
+      {
+        "question": "When is the next harvest celebration held?",
+        "target_page": 4,
+        "returned": null
+      },
+      {
+        "question": "Who designed the greenhouse?",
+        "target_page": null,
+        "returned": "The rainwater tank holds 800 litres and supplies the greenhouse."
+      },
+      {
+        "question": "Can kitchen reservations be cancelled?",
+        "target_page": null,
+        "returned": "The community kitchen seats up to 24 people."
+      },
+      {
+        "question": "What is the caretaker's email address?",
+        "target_page": null,
+        "returned": "The caretaker issues spades in exchange for a membership card."
+      },
+      {
+        "question": "What is the exchange rate for dollars?",
+        "target_page": null,
+        "returned": "The caretaker issues spades in exchange for a membership card."
+      }
+    ]
+  }
+}

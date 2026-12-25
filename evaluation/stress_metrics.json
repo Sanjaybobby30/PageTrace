@@ -1,0 +1,33 @@
+{
+  "images": 300,
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "auto_correct_accuracy": 1.0,
+  "confusion_matrix": [
+    [
+      75,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      75,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      75,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      75
+    ]
+  ],
+  "source": "75 new synthetic pages, four orientations, extra blur, noise and skew"
+}
