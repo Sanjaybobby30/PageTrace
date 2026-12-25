@@ -40,7 +40,7 @@ function showPage(n) {
   article.replaceChildren();
   let lines = page.text.trim().split(/\n+/);
   if (sample) article.append(node("h2", lines.shift()));
-  else lines = [lines.join(" ").replace(/- /g, "").replace(/\s+/g," ")];
+  else lines = [lines.join(" ").replace(/(\w)- ([a-z])/g, "$1$2").replace(/\s+/g," ")];
   const match = chosen?.page === n ? chosen.text : "";
   for (const line of lines) {
     const p = node("p", line || "No readable text on this page.");
@@ -120,7 +120,7 @@ async function loadSample() {
     $("model").textContent = data.llm ? "Ask Ollama to select an exact quote from the top three passages." : "Set PAGETRACE_MODEL to a local model before starting the server to enable this option.";
     $("ocr").textContent = data.ocr ? "Tesseract detected. Applies to newly opened scans." : "Install Tesseract for image files and scanned PDFs.";
     $("filename").textContent = "Studio handbook";
-    $("reset").hidden = $("examples").hidden = true;
+    $("reset").hidden = true;
     $("examples").hidden = false;
     $("query").value = examples[0][1];
     await search();

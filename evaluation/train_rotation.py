@@ -79,7 +79,7 @@ def export(net, scaler):
 def evaluate(model, x, y):
     result = [predict(row, model) for row in x]
     pred = np.array([d // 90 for d, _ in result])
-    applied = np.array([d // 90 if prob >= .8 else 0 for d, prob in result])
+    applied = np.array([d // 90 if prob >= .5 else 0 for d, prob in result])
     return {"images": len(x), "accuracy": round(float(accuracy_score(y, pred)), 4),
             "macro_f1": round(float(f1_score(y, pred, average="macro")), 4),
             "auto_correct_accuracy": round(float(accuracy_score(y, applied)), 4),

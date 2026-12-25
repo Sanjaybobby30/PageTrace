@@ -49,17 +49,22 @@ def weights():
 
 
 def predict(vector, model):
-    x = np.clip((vector - model["mean"]) / model["scale"], -6, 6)
+    # Rotating a page cycles the four directional profiles. Average aligned
+    # logits across all four views so predictions respect this symmetry.
+    stride = len(vector) // 4
+    views = np.stack([np.roll(vector, -k * stride) for k in range(4)])
+    x = np.clip((views - model["mean"]) / model["scale"], -6, 6)
     for i, layer in enumerate(model["layers"]):
         if i:
             x = np.maximum(0., x)
         x = x @ layer["w"] + layer["b"]
+    x = np.mean([np.roll(row, -k) for k, row in enumerate(x)], axis=0)
     probs = np.exp(x - x.max())
     probs /= probs.sum()
     return int(probs.argmax()) * 90, float(probs.max())
 
 
-def correct(image, minimum=.80):
+def correct(image, minimum=.50):
     """PIL's positive angle is counterclockwise, undoing the predicted rotation."""
     deg, score = predict(features(image), weights())
     applied = deg if score >= minimum else 0
