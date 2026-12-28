@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PageTrace · Document search</title>
+<link rel="stylesheet" href="./assets/style.css">
+<link rel="icon" href="data:,"><script defer src="./assets/reference.js"></script>
+<script defer src="./assets/search.js"></script>
+<script defer src="./assets/reader.js"></script>
+<script defer src="./assets/main.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M9 23V8h10l4 4v5H13m0-5h5" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 22h9" stroke="#b4f3d6" stroke-width="3" stroke-linecap="round"/></svg>PageTrace</div>
+<nav><button id="report">Evaluation</button><button id="settings">Settings</button></nav></div></header>
+<main class="wrap">
+<div class="toolbar"><div><h1>Document search</h1><p>Search your document and check each match on the source page.</p></div>
+<div class="tools"><button id="reset" hidden>Load sample</button><button class="btn" id="upload"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 14V2M5 7l5-5 5 5M3 12v5h14v-5"/></svg>Open document</button></div>
+<input type="file" id="file" accept=".txt,.pdf,.png,.jpg,.jpeg" hidden>
+</div>
+<div id="alert" role="status" hidden></div>
+<div class="grid">
+<section class="search">
+<label class="label" for="query">Ask a question</label>
+<form id="search"><input id="query" maxlength="400" autocomplete="off" placeholder="Ask about this document…" required>
+<button id="go" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6"/></svg></button></form>
+<div id="examples"></div>
+<div id="output" aria-live="polite">
+<div class="label" id="mode"></div><blockquote id="answer"></blockquote>
+<div id="actions"><button id="citation"></button><button id="copy">Copy quote</button></div>
+<p id="note"></p></div>
+<div id="more"><h2 class="label">Other matches</h2><div id="sources"></div></div>
+</section>
+<section class="viewer" aria-label="Source document">
+<div class="filebar"><div class="fgroup"><svg width="19" height="21" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 2h9l5 5v13H3zM12 2v6h5M6 12h8M6 16h6"/></svg><b id="filename">Studio handbook</b></div>
+<div class="pager"><button id="back" aria-label="Previous page">‹</button><span id="pg"></span><button id="next" aria-label="Next page">›</button></div></div>
+<div class="paper" tabindex="0"><div class="meta"><span id="doclabel"></span><span id="method"></span></div><article id="page"></article></div>
+<div class="footer"><span class="key"></span>Matched passage<span id="position"></span></div>
+</section>
+</div>
+<footer><span>PDF, TXT, PNG or JPG up to 8 MB</span><span id="status">On-device search</span></footer>
+</main>
+<dialog id="options"><div class="row"><h2>Settings</h2><button aria-label="Close settings" class="close">×</button></div>
+<label><input id="rotate" type="checkbox" checked> Correct scan rotation before OCR</label>
+<p id="ocr"></p>
+
+<p>This browser version processes files on your device. Reload the sample to clear your document. For private documents, use the offline Python app.</p>
+</dialog>
+<dialog id="evaluation"><div class="row"><h2>Evaluation</h2><button aria-label="Close evaluation" class="close">×</button></div><div id="metrics"></div></dialog>
+</body></html>

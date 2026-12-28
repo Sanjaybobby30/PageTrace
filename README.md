@@ -1,5 +1,11 @@
 # PageTrace
 
+[Try PageTrace in your browser](https://sanjaybobby30.github.io/PageTrace/)
+
+Select **Camera loans** in the sample to find the 48-hour loan limit on page 3, or choose **Open document** to read your own file. The browser edition loads PDF.js and Tesseract.js from this site. It runs search, English OCR and page orientation on the device. It does not send your document to a server. Use the local Python version for optional Ollama integration.
+
+The browser implementation uses the trained orientation weights and the word and character TF-IDF scoring rules. The browser and Python versions can differ on real scans because they use different image resampling and text extraction libraries. For the browser edition, serve the docs folder over HTTP. The metrics below were measured with the Python implementation.
+
 Search an English PDF, text file or scan. PageTrace shows a matching passage and its page number so you can read the evidence in context.
 
 The default mode runs locally with Python. A neural network detects page rotation before Tesseract OCR runs. A word and character TF-IDF index ranks passages. An optional Ollama integration asks a local large language model to select a verbatim quote.
